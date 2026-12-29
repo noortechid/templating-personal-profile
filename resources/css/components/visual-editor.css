@@ -1,0 +1,131 @@
+@layer components {
+    .visual-editor-target {
+        position: relative;
+    }
+
+    .visual-editor-controls {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 50;
+
+        display: flex;
+        gap: 6px;
+
+        padding: 5px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 12px;
+
+        background: rgba(255,255,255,.88);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 4px 18px rgba(121,86,109,.12);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-5px);
+
+        transition: .2s ease;
+    }
+
+    .visual-editor-target:hover > .visual-editor-controls,
+    .visual-editor-target:focus-within > .visual-editor-controls {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .visual-editor-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .visual-editor-edit {
+        color: #946783;
+        background: #f5e5ee;
+    }
+
+    .visual-editor-delete {
+        color: #d15f78;
+        background: #fff0f2;
+    }
+
+    .visual-editor-btn:hover {
+        filter: brightness(.96);
+    }
+
+    @media (hover: none) {
+        .visual-editor-controls {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+    }
+
+@layer components {
+    .editor-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+    }
+
+    .editor-modal[hidden],
+    .editor-modal.hidden {
+        display: none;
+    }
+
+    .editor-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(75, 48, 68, .35);
+        backdrop-filter: blur(5px);
+    }
+
+    .editor-modal-panel {
+        position: relative;
+        z-index: 1;
+
+        width: 100%;
+        max-width: 520px;
+
+        padding: 28px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 24px;
+
+        background: #fffafd;
+        box-shadow: 0 25px 80px rgba(90, 55, 80, .18);
+
+        animation: editor-modal-enter .2s ease;
+    }
+
+    @keyframes editor-modal-enter {
+        from {
+            opacity: 0;
+            transform: translateY(12px) scale(.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    body.editor-modal-open {
+        overflow: hidden;
+    }
+}
+}
